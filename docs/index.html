@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CHANGE: Update this to your project title -->
+  <title>Biostat629 Final Project</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVIGATION BAR
+       CHANGE: Update the links if you add/remove sections
+  ════════════════════════════════════════════════ -->
+  <nav>
+    <a class="nav-brand" href="#">Biostat629 Final Porject</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#methods">Methods</a></li>
+      <li><a href="#results">Results</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════════
+       HERO — the big banner at the top
+       CHANGE: Everything in this section
+  ════════════════════════════════════════════════ -->
+  <div class="hero">
+
+    <!-- Small label above the title -->
+    <span class="tag"> MSK-CHORD · 2026</span>
+
+    <!-- Your project title -->
+    <h1>Performance Evaluation for Multimodal Model</h1>
+
+    <!-- One or two sentences. What data, what question, what did you find? -->
+    <p class="subtitle">
+      We predicted survival time for patients from the MSK-CHORD cohort by multimodal Cox and RSF model, and found that RSF model achieves better prediction Performance.
+    </p>
+
+    <!-- Update the href links. Delete any buttons you don't need. -->
+    <!-- report.pdf should be in your docs/ folder -->
+    <!-- Your code should be in a folder called analysis/ next to the docs folder -->
+    <div class="hero-actions">
+      <a href="report.pdf"             class="btn-primary" >Read report</a>
+      <a href="https://github.com/username/repo"  class="btn-outline" target="_blank">Code</a>
+      <a href="https://cbioportal.org"  class="btn-outline" target="_blank">Data</a>
+    </div>
+
+  </div>
+
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════
+         ABOUT — describe your dataset and question
+         CHANGE: Replace the placeholder text
+    ════════════════════════════════════════════════ -->
+    <section id="about">
+      <div class="container">
+        <h2>About</h2>
+
+        <!-- Describe your cohort and research question -->
+        <p>
+          The MSK-CHORD cohort includes cancer patients with both clinical and genomic information. We focused on evaluating survival prediction performance using a multimodal dataset that integrates clinical, demographic and genetic variables.
+        </p>
+        <p>
+          Our primary outcome was overall survival.
+          We included patients with available covariates and follow-up information, and accounted for right censoring in the analysis.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════
+         METHODS
+         CHANGE: Describe your model and approach
+    ════════════════════════════════════════════════ -->
+    <section id="methods">
+      <div class="container">
+        <h2>Methods</h2>
+
+        <!-- Describe your statistical model -->
+        <!-- Will be different for every project! -->
+        <p>
+          We applied a Random Survival Forest (RSF) model to predict survival outcomes.
+      
+          To evaluate prediction accuracy under right censoring, we used the Inverse Probability of Censoring Weighted (IPCW) Brier Score and its integrated version (IBS). 
+      
+          Variable importance was assessed using Predictive Gain, defined as the increase in prediction error after removing each variable. 
+      
+          In addition, we constructed prediction intervals using conformal inference to quantify the reliability and stability of predictions.
+        </p>
+
+        <!-- Add or remove items from this list -->
+        <ul>
+          <li>Primary outcome: Overall survival</li>
+          <li>Model: Random Survival Forest</li>
+          <li>Covariates: Cancer type,stage, age, gender, genomic</li>
+          <li>Software: R [4.4.1]</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════
+         RESULTS — your figures go here
+         CHANGE: Update figure filenames, captions, and findings
+         Put your figure files in the docs/figures/ folder
+    ════════════════════════════════════════════════ -->
+    <section id="results">
+      <div class="container">
+        <h2>Results</h2>
+
+        <div class="fig-grid">
+
+          <!-- Figure 1 -->
+          <figure>
+            <!-- One sentence: what does this figure show? -->
+            <p class="fig-finding">
+              [The RSF model consistently achieves lower Brier scores than the Cox model across all time points]
+            </p>
+            <!-- Update the src to your actual figure filename -->
+            <img src="figures/brierscore.png"
+                 alt="Description of figure 1 for screen readers">
+            <!-- Write a proper figure caption -->
+            <figcaption>
+              <strong>Figure 1.</strong> Comparison of prediction error between Cox and Random Survival Forest (RSF) models using the IPCW Brier Score. 
+          The x-axis represents evaluation time (months), and the y-axis represents the Brier score. 
+          Lower values indicate better predictive performance. 
+            </figcaption>
+          </figure>
+
+          <!-- Figure 2 — delete this block if you only have one figure -->
+          <figure>
+            <p class="fig-finding">
+              [The prediction intervals capture most observed survival times.]
+            </p>
+            <img src="figures/predictiveinterval.png"
+                 alt="Description of figure 2 for screen readers">
+            <figcaption>
+              <strong>Figure 2.</strong> Predicted survival times with prediction intervals from the RSF model. 
+          Each point represents an observed survival time, and the curve shows predicted median survival. 
+          The shaded region indicates the prediction interval. 
+          The interval widens for patients with longer predicted survival, reflecting increased variability.
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════
+         TEAM — list your authors
+         CHANGE: Replace with your actual names
+    ════════════════════════════════════════════════ -->
+    <section id="team">
+      <div class="container">
+        <h2>Team</h2>
+        <ul>
+          <li>Guanyi Wu · University of Michigan</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+       CHANGE: Update your contact email
+       Do NOT remove the data access note — MSK-CHORD is controlled access
+  ════════════════════════════════════════════════ -->
+  <footer>
+    <p>
+      Patient-level MSK-CHORD data are available through
+      <a href="https://cbioportal.org">cBioPortal</a>
+      under controlled access. Analysis code is freely available.
+    </p>
+    <p>
+      Questions? <a href="guanyiwu@umich.edu">you@umich.edu</a>
+    </p>
+  </footer>
+
+</body>
+</html>
